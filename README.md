@@ -22,4 +22,4 @@ sergiorodriguezgonzalez-bot ([GitHub](https://github.com/)).
 
 ## Artist CRUD
 
-The artist gallery supports creating, reading, updating, and deleting artists. Initial data is stored in data/artists.json; changes are saved as JSON in the browser using localStorage. Run the project through a local web server such as Visual Studio Code Live Server so the browser can load the JSON file.
+The artist gallery supports creating, reading, updating, and deleting artists. Initial data is stored in data/artists.json; changes are saved as JSON in the browser using localStorage. Run the project through a  local web server such as Visual Studio Code Live Server so the browser can load the JSON file.
