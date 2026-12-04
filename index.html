@@ -1,32 +1,50 @@
 <!DOCTYPE html>
+<!-- Idioma principal de la página. -->
+
 <html lang="es">
 
 
+<!-- Cabecera técnica: metadatos, título, iconos y hoja de estilos. -->
+
 <head>
     
+    <!-- Permite mostrar correctamente tildes y otros caracteres. -->
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>S-Music - Descubre música nueva</title>
+    <!-- Carga los iconos Material Symbols. -->
+
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
 
     
+    <!-- Conecta los estilos de la página. -->
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
     
+    <!-- Cabecera responsive con el logo y la navegación. -->
+
     <header class="site-header">
 
         
+        <!-- El logo lleva al inicio de la página. -->
+
         <a class="logo" href="#hero">
             <span class="material-symbols-outlined" aria-hidden="true">headphones</span>
             S-Music
         </a>
         
+        <!-- Este botón abre y cierra la navegación en móvil. -->
+
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Abrir menú">
             <span class="material-symbols-outlined" aria-hidden="true">menu</span>
         </button>
+        <!-- Enlaces para ir directamente a cada sección. -->
+
         <nav class="main-nav" id="main-navigation" aria-label="Navegación principal">
             <a href="#hero"><span class="material-symbols-outlined" aria-hidden="true">home</span>Inicio</a>
             <a href="#discover"><span class="material-symbols-outlined" aria-hidden="true">explore</span>Descubre</a>
@@ -36,17 +54,25 @@
     </header>
 
     
+    <!-- Contenido principal de S-Music. -->
+
     <main>
 
         
+        <!-- Portada principal de la página. -->
+
         <section id="hero" class="screen hero">
             
+            <!-- Agrupa el título, la descripción y el botón principal. -->
+
             <article class="hero-content">
                 <h1>No te dejes llevar solo por el algoritmo</h1>
                 <p>Tu música favorita puede estar fuera de tus recomendaciones. Sal de la playlist de siempre y descubre
                     sonidos que no sabías que te molaban.</p>
 
                 
+                <!-- Lleva a la sección para descubrir música. -->
+
                 <a class="button" href="#discover">
                     <span class="material-symbols-outlined" aria-hidden="true">play_circle</span>
                     Dale al play
@@ -55,13 +81,19 @@
         </section>
 
         
+        <!-- Presenta tres formas de descubrir música. -->
+
         <section id="discover" class="screen discover">
             <h2>Escucha más allá de lo de siempre</h2>
 
             
+            <!-- Agrupa las tarjetas de ideas musicales con Flexbox. -->
+
             <div class="cards">
 
                 
+                <!-- Cada tarjeta contiene un icono, un título y una idea. -->
+
                 <article class="card">
                     <span class="material-symbols-outlined card-icon" aria-hidden="true">library_music</span>
                     <h3>Géneros nuevos</h3>
@@ -85,15 +117,23 @@
         </section>
 
         
+        <!-- Explica unos pasos sencillos para descubrir música. -->
+
         <section id="how-to" class="screen how-to">
             <h2>Cómo descubrir música</h2>
 
             
+            <!-- Organiza los pasos y los consejos en Flexbox. -->
+
             <div class="how-to-layout">
 
                 
                 
+                <!-- Lista ordenada de pasos que se siguen en secuencia. -->
+
                 <ol class="steps">
+                    <!-- Cada elemento representa un paso. -->
+
                     <li class="step">
                         <span class="material-symbols-outlined card-icon" aria-hidden="true">queue_music</span>
                         <h3>1. Sal de tu playlist</h3>
@@ -114,12 +154,18 @@
                 </ol>
 
                 
+                <!-- Consejos complementarios en forma de tabla. -->
+
                 <aside class="tips">
                     <h3>Formas de descubrir música</h3>
 
                     
+                    <!-- Tabla con métodos para descubrir música. -->
+
                     <table>
                         
+                        <!-- Encabezados de las columnas. -->
+
                         <thead>
                             <tr>
                                 <th>Método</th>
@@ -127,6 +173,8 @@
                             </tr>
                         </thead>
                         
+                        <!-- Filas con los datos de cada método. -->
+
                         <tbody>
                             <tr>
                                 <td>Nuevos géneros</td>
@@ -147,124 +195,44 @@
         </section>
 
         
+        <!-- Galería dinámica y formulario CRUD de artistas. -->
+
         <section id="artists" class="gallery-section">
             <h2>Artistas que merece la pena escuchar</h2>
+            <p class="gallery-intro">Añade, edita y organiza artistas para crear tu lista de descubrimientos.</p>
+            <!-- Permite añadir artistas y guardar cambios al editarlos. -->
 
-            
-            <div class="gallery">
+            <form class="artist-form" id="artist-form">
+                <h3 id="artist-form-title">Añadir artista</h3>
+                <!-- Guarda el ID del artista que se está editando. -->
 
-                
-                
-                
-                <figure>
-                    <img src="img/lana-del-rey.jpg" alt="Lana del rey Lies">
-                    <figcaption>
-                        <h3>Lana Del Rey Ft Zach Bryan</h3>
-                        <p>Una novedad para escuchar relajado y dejarte llevar.</p>
-                    </figcaption>
-                </figure>
+                <input id="artist-id" name="id" type="hidden">
+                <div class="form-fields">
+                    <div class="form-field"><label for="artist-name">Nombre del artista</label><input id="artist-name" name="name" type="text" maxlength="100" required></div>
+                    <div class="form-field"><label for="artist-genre">Género musical</label><input id="artist-genre" name="genre" type="text" maxlength="80" required></div>
+                    <div class="form-field form-field-wide"><label for="artist-description">Descripción</label><textarea id="artist-description" name="description" rows="3" maxlength="300" required></textarea></div>
+                    <div class="form-field"><label for="artist-image">Ruta o URL de la imagen</label><input id="artist-image" name="image" type="text" placeholder="img/nombre-artista.jpg" required></div>
+                    <div class="form-field"><label for="artist-image-alt">Texto alternativo de la imagen</label><input id="artist-image-alt" name="imageAlt" type="text" maxlength="150" required></div>
+                </div>
+                <div class="form-actions">
+                    <button class="crud-button crud-button-primary" id="artist-submit" type="submit">Añadir artista</button>
+                    <button class="crud-button crud-button-secondary" id="artist-cancel" type="button" hidden>Cancelar edición</button>
+                </div>
+                <p class="form-status" id="artist-status" role="status" aria-live="polite"></p>
+            </form>
+            <!-- JavaScript dibuja aquí las tarjetas de artistas. -->
 
-                <figure>
-                    <img src="img/sienna-spiro.jpg" alt="Portada álbum sienna">
-                    <figcaption>
-                        <h3>Sienna Spiro</h3>
-                        <p>Promesa británica que ha dominado las listas con su nuevo álbum cargado de pop, soul y jazz.
-                        </p>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img src="img/nina-simone.jpg" alt="Portada nina álbum">
-                    <figcaption>
-                        <h3>Nina Simone</h3>
-                        <p>Una artista que ha influencia a cientos de artistas actuales y que nos presenta su obra
-                            maestra Pastel Blues.</p>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img src="img/carolina-durante.jpg" alt="Carolina Durante Portada">
-                    <figcaption>
-                        <h3>Carolina Durante</h3>
-                        <p>Grupo Español que ofrece propuestas interesantes como su último álbum "Elige tu propia
-                            aventura".</p>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img src="img/rusowsky.jpg" alt="Daysi Portada Rusowsky">
-                    <figcaption>
-                        <h3>Rusowsky</h3>
-                        <p>Nueva promesa española que con su bedroom pop ha conseguido alcanzar el top 1 de Spotify.</p>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img src="img/quevedo.jpg" alt="Quevedo portada">
-                    <figcaption>
-                        <h3>Quevedo</h3>
-                        <p>Músico canario que con su último trabajo, un tributo a las islas ha conseguido consolidarse
-                            en la escena española.</p>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img src="img/raye.jpg" alt="Raye single portada">
-                    <figcaption>
-                        <h3>Raye</h3>
-                        <p>Cantautora que no deja de sorpreder y crear musica más haya de la melodia destacando su
-                            single Genesis.</p>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img src="img/icona-pop.jpg" alt="Icona pop portada I love it">
-                    <figcaption>
-                        <h3>Icona Pop Ft Charli XcX</h3>
-                        <p>Duo que consiguió crear una canción "I Love It" que ha pasado a ser el himno de una
-                            generación.</p>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img src="img/mon-laferte.jpg" alt="La trenza portada">
-                    <figcaption>
-                        <h3>Mon Laferte</h3>
-                        <p>Cantante y compositora chilena que fusiona el bolero, el rock y el pop latino a través de una
-                            voz potente y letras desgarradoras.</p>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img src="img/summer-cover.jpg" alt="Ya no hay verano portada">
-                    <figcaption>
-                        <h3>Carolina Durante:Versionando Depresion Sonora</h3>
-                        <p>Prueba de que no siempre las canciones versionadas son peores que la original.</p>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img src="img/aurora.jpg" alt="All my portada">
-                    <figcaption>
-                        <h3>Aurora</h3>
-                        <p>Cantante noruega que con sus videoclips y melodias te transportara a otra realidad.</p>
-                    </figcaption>
-                </figure>
-
-                <figure>
-                    <img src="img/juana-molina.jpg" alt="Son juana portada">
-                    <figcaption>
-                        <h3>Juana Molina</h3>
-                        <p>Algo más experimental con la propuesta de la cantante y actriz argentina y su disco Son.</p>
-                    </figcaption>
-                </figure>
-            </div>
+            <div class="gallery" id="artist-gallery" aria-live="polite"></div>
         </section>
     </main>
     
+    <!-- Pie responsive con contacto, enlaces y copyright. -->
+
     <footer class="site-footer">
 
         
+        <!-- Datos de contacto de S-Music. -->
+
         <div class="footer-contact">
             <h2>Contacto</h2>
             <address>
@@ -277,6 +245,8 @@
         </div>
 
         
+        <!-- Enlaces del pie para volver a las secciones. -->
+
         <nav aria-label="Enlaces del pie">
             <h2>Enlaces</h2>
             <a href="#discover">Descubre</a>
@@ -285,9 +255,14 @@
         </nav>
 
         
+        <!-- Aviso de copyright. -->
+
         <p class="copyright">© 2026 S-Music. ;)</p>
     </footer>
+    <!-- Controla el menú hamburguesa y las acciones CRUD. -->
+
     <script src="js/navigation-menu.js" defer></script>
+    <script src="js/artist-crud.js" defer></script>
 </body>
 
 </html>

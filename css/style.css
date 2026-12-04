@@ -1,12 +1,14 @@
-/* Reset: quita márgenes y espacios que pone el navegador.
-   box-sizing hace que el padding y el borde cuenten dentro del tamaño del elemento. */
+
+/* Reset: quita los márgenes y espacios que pone el navegador. box-sizing incluye el padding y el borde en el tamaño. */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Color variables: cambiar los colores desde un solo sitio. */
+/* Colores de la página: se definen aquí para reutilizarlos en los estilos. */
+
 :root {
     --forest: #aee141;
     --leaf: #1cb3a6;
@@ -18,13 +20,15 @@
     --orange: #e25f1e;
 }
 
-/* HTML: tamaño base del texto y desplazamiento smooth al pulsar los enlaces del menú. */
+/* Tamaño base del texto y desplazamiento suave al usar los enlaces. */
+
 html {
     font-size: 16px;
     scroll-behavior: smooth;
 }
 
-/* Body: fuente, separación entre líneas, color del texto y fondo general de la web. */
+/* Fuente, separación entre líneas, color del texto y fondo general. */
+
 body {
     font-family: Verdana, Arial, sans-serif;
     line-height: 1.6;
@@ -32,7 +36,8 @@ body {
     background-color: var(--mint);
 }
 
-/* Headings: cambia la fuente de los títulos para diferenciarlos del texto normal. */
+/* Los títulos usan otra fuente para destacarse del texto normal. */
+
 h1,
 h2,
 h3 {
@@ -40,20 +45,22 @@ h3 {
     line-height: 1.2;
 }
 
-/* H2: tamaño, espacio inferior y alineación centrada de los títulos de sección. */
+/* Tamaño, espacio inferior y alineación de los títulos de sección. */
+
 h2 {
     font-size: 2.4rem;
     margin-bottom: 2rem;
     text-align: center;
 }
 
-/* Icons: alinea los iconos con el texto a la misma altura. */
+/* Alinea los iconos con el texto que los acompaña. */
+
 .material-symbols-outlined {
     vertical-align: middle;
 }
 
-/* ---------- Header: cabecera y menú en escritorio ---------- */
-/* Header: alinea el logo y el menú en una fila y los separa en escritorio. */
+/* Cabecera: alinea el logo y el menú con Flexbox. */
+
 .site-header {
     display: flex;
     flex-direction: row;
@@ -65,7 +72,8 @@ h2 {
     color: var(--white);
 }
 
-/* Logo: cambia la fuente, el tamaño y el color del nombre de la web. */
+/* Cambia la fuente, el tamaño y el color del nombre de la web. */
+
 .logo {
     font-family: Georgia, "Times New Roman", serif;
     font-size: 1.5rem;
@@ -73,7 +81,18 @@ h2 {
     text-decoration: none;
 }
 
-/* Main navigation: coloca los enlaces en una fila y ocupa solo el ancho necesario. */
+/* El botón hamburguesa se muestra en móvil. */
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: var(--white);
+    cursor: pointer;
+    font-size: 2rem;
+}
+/* Coloca los enlaces de navegación en una fila. */
+
 .main-nav {
     display: flex;
     flex-direction: row;
@@ -81,7 +100,8 @@ h2 {
     gap: 0.25rem;
 }
 
-/* Navigation links: espacio interior, color, elimina el subrayado y prepara el borde. */
+/* Espacio y aspecto de los enlaces del menú. */
+
 .main-nav a {
     padding: 0.6rem 1rem;
     color: var(--white);
@@ -90,16 +110,16 @@ h2 {
     transition: background-color 0.3s, border-color 0.3s;
 }
 
-/* Hover and focus: cambia el fondo y el borde al pasar el ratón o seleccionar un enlace. */
+/* Resalta el enlace al pasar el ratón o seleccionarlo con el teclado. */
+
 .main-nav a:hover,
 .main-nav a:focus {
     background-color: rgba(255, 255, 255, 0.12);
     border-bottom-color: var(--sky);
 }
 
-/* ---------- Sections: secciones principales de la web ---------- */
-/* Screen: cada sección ocupa al menos toda la altura de la pantalla.
-   Flexbox centra el contenido verticalmente y padding crea espacio interior. */
+/* Cada sección ocupa al menos una pantalla y centra su contenido con Flexbox. */
+
 .screen {
     min-height: 100vh;
     display: flex;
@@ -108,7 +128,8 @@ h2 {
     padding: 5rem 4rem;
 }
 
-/* Hero: portada principal con texto centrado y un fondo degradado. */
+/* Portada con texto centrado y fondo degradado. */
+
 .hero {
     align-items: center;
     text-align: center;
@@ -117,23 +138,27 @@ h2 {
         linear-gradient(135deg, var(--leaf), var(--deep-blue));
 }
 
-/* Hero content: limita el ancho del contenido de la portada. */
+/* Limita el ancho del contenido de portada. */
+
 .hero-content {
     max-width: 40rem;
 }
 
-/* Hero title: tamaño y espacio inferior del título principal. */
+/* Tamaño y espacio del título principal. */
+
 .hero h1 {
     font-size: 4rem;
     margin-bottom: 1rem;
 }
 
-/* Hero paragraph: deja espacio debajo del texto de la portada. */
+/* Separa el texto del botón principal. */
+
 .hero p {
     margin-bottom: 2rem;
 }
 
-/* Button: crea un botón con espacio interior, borde blanco y esquinas redondeadas. */
+/* Crea un enlace principal con aspecto de botón. */
+
 .button {
     display: inline-block;
     padding: 0.9rem 1.6rem;
@@ -144,15 +169,16 @@ h2 {
     transition: background-color 0.3s, color 0.3s;
 }
 
-/* Button hover: rellena el botón de blanco y cambia el color del texto. */
+/* Cambia el aspecto del botón al pasar el ratón o enfocarlo. */
+
 .button:hover,
 .button:focus {
     background-color: var(--white);
     color: var(--deep-blue);
 }
 
-/* ---------- Cards and steps: tarjetas y pasos con Flexbox ---------- */
-/* Cards and steps: comparten separación y eliminan los estilos de lista; los pasos se ajustan en su propia regla. */
+/* Usa Flexbox para alinear las tarjetas y los pasos. */
+
 .cards,
 .steps {
     display: flex;
@@ -163,8 +189,8 @@ h2 {
     margin: 0;
 }
 
-/* Card and step: espacio interior, fondo blanco, borde inferior y esquinas redondeadas.
-   flex: 1 hace que los elementos compartan el espacio disponible. */
+/* Estilo compartido de las tarjetas de ideas y de los pasos. */
+
 .card,
 .step {
     flex: 1;
@@ -175,37 +201,42 @@ h2 {
     transition: transform 0.3s, border-color 0.3s;
 }
 
-/* Card and step hover: levanta un poco la tarjeta y cambia el color del borde. */
+/* Resalta una tarjeta cuando se pasa el ratón por encima. */
+
 .card:hover,
 .step:hover {
     transform: translateY(-0.5rem);
     border-color: var(--leaf);
 }
 
-/* Card icon: aumenta el tamaño y cambia el color de los iconos de las tarjetas. */
+/* Tamaño y color de los iconos de las tarjetas. */
+
 .card-icon {
     font-size: 3rem;
     color: var(--orange);
 }
 
-/* Card and step headings: añade espacio alrededor de los títulos de cada elemento. */
+/* Añade espacio alrededor de los títulos de tarjetas y pasos. */
+
 .card h3,
 .step h3 {
     margin: 0.5rem 0;
 }
 
-/* ---------- How-to section: sección que explica los pasos ---------- */
-/* How-to: pone el fondo de la sección de pasos en blanco. */
+/* Fondo de la sección con los pasos para descubrir música. */
+
 .how-to {
     background-color: var(--white);
 }
 
-/* How-to steps: cambia el fondo de las tarjetas de pasos. */
+/* Cambia el fondo de las tarjetas de pasos. */
+
 .how-to .step {
     background-color: var(--mint);
 }
 
-/* How-to layout: coloca los pasos y el aside en dos columnas en escritorio. */
+/* Coloca los pasos y los consejos con Flexbox. */
+
 .how-to-layout {
     display: flex;
     flex-direction: row;
@@ -213,15 +244,14 @@ h2 {
     gap: 1.5rem;
 }
 
-/* Steps: muestra los pasos en columna y reserva más espacio que para el aside. */
+/* Muestra los pasos en columna y reserva más espacio para ellos. */
 .steps {
     flex-direction: column;
     flex: 3;
 }
 
-/* ---------- Tips table: tabla de consejos ---------- */
-/* Tips table: ocupa el ancho disponible, pone fondo blanco y añade un borde redondeado.
-   border-collapse junta los bordes de las celdas. */
+/* La tabla ocupa el ancho disponible y junta los bordes de sus celdas. */
+
 .tips table {
     width: 100%;
     border-collapse: collapse;
@@ -231,7 +261,8 @@ h2 {
     overflow: hidden;
 }
 
-/* Table cells: añade espacio interior, bordes y alinea el texto a la izquierda. */
+/* Añade espacio interior y alinea el texto de las celdas. */
+
 .tips th,
 .tips td {
     padding: 0.8rem;
@@ -239,19 +270,19 @@ h2 {
     text-align: left;
 }
 
-/* Table headings: cambia el fondo de las celdas de encabezado de la tabla. */
 .tips th {
     background-color: var(--pink);
 }
 
-/* ---------- Gallery: galería de imágenes ---------- */
-/* Gallery section: crea espacio amplio alrededor de la galería en escritorio. */
+/* Añade espacio alrededor de la galería. */
+
 .gallery-section {
     min-height: 100vh;
     padding: 5rem 4rem;
 }
 
-/* Gallery: coloca las imágenes en fila y permite que pasen a otra línea si no caben. */
+/* Distribuye las imágenes con Flexbox y permite que salten a otra fila. */
+
 .gallery {
     display: flex;
     flex-wrap: wrap;
@@ -259,8 +290,8 @@ h2 {
     gap: 1rem;
 }
 
-/* Figure: cada imagen y su texto forman una tarjeta.
-   overflow oculta las partes de la imagen que sobresalen al hacer zoom. */
+/* Cada imagen y su texto forman una tarjeta. */
+
 .gallery figure {
     width: calc((100% - 2rem) / 3);
     overflow: hidden;
@@ -269,7 +300,8 @@ h2 {
     transition: transform 0.3s;
 }
 
-/* Gallery images: ocupa todo el ancho, fija la altura y recorta sin deformar la imagen. */
+/* Ajusta la imagen a la tarjeta sin deformarla. */
+
 .gallery img {
     display: block;
     width: 100%;
@@ -278,36 +310,41 @@ h2 {
     transition: transform 0.5s;
 }
 
-/* Figcaption: espacio interior y fondo blanco para el texto debajo de la imagen. */
+/* Añade espacio al texto que acompaña a cada imagen. */
+
 .gallery figcaption {
     position: relative;
     padding: 1rem;
     background-color: var(--white);
 }
 
-/* Gallery title: espacio debajo del título y color azul. */
+/* Estilo del nombre del artista en la tarjeta. */
+
 .gallery figcaption h3 {
     margin-bottom: 0.25rem;
     color: var(--deep-blue);
 }
 
-/* Gallery paragraph: reduce el tamaño del texto descriptivo de las imágenes. */
+/* Reduce el tamaño de las descripciones. */
+
 .gallery figcaption p {
     font-size: 0.9rem;
 }
 
-/* Gallery hover: levanta un poco la tarjeta al pasar el ratón. */
+/* Eleva la tarjeta al pasar el ratón por encima. */
+
 .gallery figure:hover {
     transform: translateY(-0.4rem);
 }
 
-/* Image hover: amplía la imagen al pasar el ratón. */
+/* Amplía ligeramente la imagen al pasar el ratón. */
+
 .gallery figure:hover img {
     transform: scale(1.1);
 }
 
-/* ---------- Footer: pie de página ---------- */
-/* Footer: distribuye sus elementos en escritorio, con espacio interior y fondo verde. */
+/* Pie de página: distribuye sus bloques con Flexbox. */
+
 .site-footer {
     display: flex;
     flex-direction: row;
@@ -317,95 +354,96 @@ h2 {
     color: var(--white);
 }
 
-/* Footer headings: reduce el tamaño y alinea los títulos a la izquierda. */
+/* Tamaño y alineación de los títulos del pie. */
+
 .site-footer h2 {
     margin-bottom: 0.75rem;
     font-size: 1.2rem;
     text-align: left;
 }
 
-/* Address: quita la cursiva que el navegador aplica por defecto. */
+/* Quita la cursiva que el navegador aplica a address. */
+
 .site-footer address {
     font-style: normal;
 }
 
-/* Footer columns: reserva el 30% del ancho para contacto y navegación. */
+/* Reserva espacio para las columnas del pie. */
+
 .site-footer .footer-contact,
 .site-footer nav {
     width: 30%;
 }
+
+/* Centra el aviso de copyright. */
 
 .copyright {
     width: 100%;
     text-align: center;
 }
 
+/* Apila los enlaces del pie en una columna. */
+
 .site-footer nav {
     display: flex;
     flex-direction: column;
 }
 
-/* Footer links: cambia el color y elimina el subrayado de los enlaces. */
+/* Color y estilo de los enlaces del pie. */
+
 .site-footer nav a {
     color: var(--white);
     text-decoration: none;
 }
 
-/* Footer link hover: cambia el color y subraya el enlace al pasar el ratón. */
+/* Resalta el enlace al pasar el ratón. */
+
 .site-footer nav a:hover {
     color: var(--sky);
     text-decoration: underline;
 }
 
-/* ---------- Tablet: ajustes para pantallas de hasta 991px ---------- */
+/* Ajustes para tabletas y ventanas de tamaño medio. */
+
 @media screen and (max-width: 991px) {
-    /* Header: reduce el espacio lateral de la cabecera. */
+
     .site-header {
         padding: 1rem 2rem;
     }
 
-    /* Headings: reduce los títulos para que encajen mejor en tablet. */
     h2 {
         font-size: 2rem;
     }
 
-    /* Hero: reduce el título principal respecto al tamaño de escritorio. */
     .hero h1 {
         font-size: 3rem;
     }
 
-    /* Sections: reduce el espacio interior de las secciones y la galería. */
     .screen,
     .gallery-section {
         padding: 4rem 2rem;
     }
 
-    /* Cards: permite que las tarjetas ocupen más de una fila. */
     .cards {
         flex-wrap: wrap;
     }
 
-    /* Card: fija una base para que quepan dos tarjetas por fila. */
     .card {
         flex: 1 1 40%;
     }
 
-    /* Steps: coloca los pasos en fila en el ancho de tablet. */
     .steps {
         flex-direction: row;
     }
 
-    /* How-to: apila los pasos y el aside para darles espacio suficiente. */
     .how-to-layout {
         flex-direction: column;
     }
 
-    /* Gallery: muestra dos imágenes por fila. */
     .gallery figure {
         width: calc((100% - 1rem) / 2);
     }
 
-    /* Footer: reduce el espacio interior y deja que las columnas usen su contenido. */
     .site-footer {
         padding: 2rem;
     }
@@ -414,60 +452,63 @@ h2 {
     .site-footer nav {
         width: auto;
     }
+
 }
 
-/* ---------- Móvil: ajustes para pantallas de hasta 767px ---------- */
+/* Ajustes para móvil: una columna y menú desplegable. */
+
 @media screen and (max-width: 767px) {
-    /* Header: apila el logo y el menú, centrados en una columna. */
+
     .site-header {
         flex-direction: column;
         padding: 1rem;
     }
+    .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
 
-    /* Navigation: apila los enlaces y permite que ocupen todo el ancho. */
     .main-nav {
+        display: none;
         flex-direction: column;
         width: 100%;
     }
 
-    /* Headings: ajusta el tamaño de los títulos al espacio móvil. */
+    .main-nav.is-open {
+        display: flex;
+    }
+
     h2 {
         font-size: 1.8rem;
     }
 
-    /* Hero: reduce el título principal para evitar desbordamientos. */
     .hero h1 {
         font-size: 2.2rem;
     }
 
-    /* Sections: reduce los márgenes interiores en pantallas estrechas. */
     .screen,
     .gallery-section {
         padding: 3rem 1rem;
     }
 
-    /* Cards and steps: apila las tarjetas y los pasos en una sola columna. */
     .cards,
     .steps {
         flex-direction: column;
     }
 
-    /* Card: ocupa el ancho disponible en la columna móvil. */
     .card {
         flex: 1;
     }
 
-    /* How-to: apila el bloque de pasos y el aside. */
     .how-to-layout {
         flex-direction: column;
     }
 
-    /* Gallery: muestra una imagen por fila y ocupa todo el ancho disponible. */
     .gallery figure {
         width: 100%;
     }
 
-    /* Footer: apila las columnas y reduce el espacio interior. */
     .site-footer {
         flex-direction: column;
         padding: 2rem 1rem;
@@ -479,3 +520,159 @@ h2 {
     }
 }
 
+
+
+/* Texto introductorio de la galería de artistas. */
+
+.gallery-intro {
+    max-width: 48rem;
+    margin: -1rem auto 2rem;
+    text-align: center;
+}
+
+/* Panel del formulario para añadir o editar artistas. */
+
+.artist-form {
+    max-width: 58rem;
+    margin: 0 auto 3rem;
+    padding: 2rem;
+    color: #173c3a;
+    background-color: var(--white);
+    border-radius: 0.75rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
+}
+
+/* Título del formulario CRUD. */
+
+.artist-form h3 {
+    margin-bottom: 1.25rem;
+    color: var(--deep-blue);
+    font-size: 1.5rem;
+}
+
+/* Coloca los campos del formulario con Flexbox. */
+
+.form-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Organiza la etiqueta y el campo de cada dato. */
+
+.form-field {
+    display: flex;
+    flex: 1 1 calc(50% - 1rem);
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+/* Hace que la descripción ocupe toda la fila. */
+
+.form-field-wide {
+    flex-basis: 100%;
+}
+
+/* Estilo común de los campos y el cuadro de descripción. */
+
+.form-field input,
+.form-field textarea {
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid #9aa8a5;
+    border-radius: 0.35rem;
+    color: #173c3a;
+    font: inherit;
+}
+
+/* Destaca el campo que está activo. */
+
+.form-field input:focus,
+.form-field textarea:focus {
+    outline: 3px solid rgba(64, 161, 196, 0.3);
+    border-color: var(--deep-blue);
+}
+
+/* Coloca los botones en fila y permite que se ajusten al espacio. */
+
+.form-actions,
+.artist-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+/* Estilo compartido de los botones del CRUD. */
+
+.crud-button {
+    padding: 0.65rem 1rem;
+    border: 0;
+    border-radius: 0.35rem;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+/* Botón para añadir un artista o guardar sus cambios. */
+
+.crud-button-primary {
+    color: var(--white);
+    background-color: #176d68;
+}
+
+/* Estilo de botones secundarios como editar y cancelar. */
+
+.crud-button-secondary {
+    color: #173c3a;
+    background-color: #d9ece8;
+}
+
+/* Estilo del botón para eliminar. */
+
+.crud-button-danger {
+    color: var(--white);
+    background-color: #9b3434;
+}
+
+/* Da una señal visual al ratón y al teclado. */
+
+.crud-button:hover,
+.crud-button:focus-visible {
+    filter: brightness(0.9);
+}
+
+/* Reserva espacio para los mensajes del formulario. */
+
+.form-status {
+    min-height: 1.6em;
+    margin-top: 0.75rem;
+}
+
+/* Destaca el género musical en la tarjeta. */
+
+.artist-genre {
+    margin-bottom: 0.5rem;
+    color: #176d68;
+    font-weight: 700;
+}
+
+/* Estilo del mensaje cuando la lista está vacía. */
+
+.empty-gallery {
+    width: 100%;
+    padding: 2rem;
+    text-align: center;
+    background-color: var(--white);
+    border-radius: 0.5rem;
+}
+
+@media screen and (max-width: 767px) {
+    .artist-form {
+        padding: 1.25rem;
+    }
+
+    .form-field {
+        flex-basis: 100%;
+    }
+}

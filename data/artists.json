@@ -1,0 +1,14 @@
+[
+  {"id":"lana-del-rey","name":"Lana Del Rey Ft Zach Bryan","genre":"Pop alternativo","description":"Una novedad para escuchar relajado y dejarte llevar.","image":"img/lana-del-rey.jpg","imageAlt":"Portada de Lana Del Rey y Zach Bryan"},
+  {"id":"sienna-spiro","name":"Sienna Spiro","genre":"Pop, soul y jazz","description":"Promesa británica con un nuevo álbum cargado de pop, soul y jazz.","image":"img/sienna-spiro.jpg","imageAlt":"Portada del álbum de Sienna Spiro"},
+  {"id":"nina-simone","name":"Nina Simone","genre":"Jazz y blues","description":"Artista que ha influido a cientos de músicos y nos presenta su obra maestra Pastel Blues.","image":"img/nina-simone.jpg","imageAlt":"Portada del álbum de Nina Simone"},
+  {"id":"carolina-durante","name":"Carolina Durante","genre":"Indie rock","description":"Grupo español con propuestas interesantes como Elige tu propia aventura.","image":"img/carolina-durante.jpg","imageAlt":"Portada de Carolina Durante"},
+  {"id":"rusowsky","name":"Rusowsky","genre":"Bedroom pop","description":"Promesa española que ha conseguido alcanzar el top 1 de Spotify.","image":"img/rusowsky.jpg","imageAlt":"Portada de Rusowsky"},
+  {"id":"quevedo","name":"Quevedo","genre":"Pop urbano","description":"Músico canario que rinde tributo a las islas y se consolida en la escena española.","image":"img/quevedo.jpg","imageAlt":"Portada de Quevedo"},
+  {"id":"raye","name":"Raye","genre":"Pop y R&B","description":"Cantautora que sorprende con música más allá de la melodía, como su single Genesis.","image":"img/raye.jpg","imageAlt":"Portada del single de Raye"},
+  {"id":"icona-pop","name":"Icona Pop Ft Charli XCX","genre":"Electropop","description":"Dúo que convirtió I Love It en el himno de una generación.","image":"img/icona-pop.jpg","imageAlt":"Portada de Icona Pop"},
+  {"id":"mon-laferte","name":"Mon Laferte","genre":"Bolero, rock y pop latino","description":"Cantante y compositora chilena de voz potente y letras desgarradoras.","image":"img/mon-laferte.jpg","imageAlt":"Portada de La trenza de Mon Laferte"},
+  {"id":"summer-cover","name":"Carolina Durante: Versionando Depresión Sonora","genre":"Indie rock","description":"Prueba de que no siempre las canciones versionadas son peores que la original.","image":"img/summer-cover.jpg","imageAlt":"Portada de Ya no hay verano"},
+  {"id":"aurora","name":"Aurora","genre":"Pop alternativo","description":"Cantante noruega que con sus videoclips y melodías te transporta a otra realidad.","image":"img/aurora.jpg","imageAlt":"Portada de Aurora"},
+  {"id":"juana-molina","name":"Juana Molina","genre":"Música experimental","description":"Propuesta experimental de la cantante y actriz argentina en su disco Son.","image":"img/juana-molina.jpg","imageAlt":"Portada del disco Son de Juana Molina"}
+]
