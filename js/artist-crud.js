@@ -247,7 +247,6 @@ function changeColors() {
 listenOnChangeButton();
 
 /**/
-// Array inicial de objetos bicicleta 
 let teams = [
     { team: "UD Las Palmas", points: 30 },
     { team: "Real Madrid", points: 25 },
