@@ -1,267 +1,227 @@
 <!DOCTYPE html>
 <!-- Idioma principal de la página. -->
-
 <html lang="es">
-
-
 <!-- Cabecera técnica: metadatos, título, iconos y hoja de estilos. -->
 
 <head>
-    
-    <!-- Permite mostrar correctamente tildes y otros caracteres. -->
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>S-Music - Descubre música nueva</title>
-    <!-- Carga los iconos Material Symbols. -->
-
-    <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
-
-    
-    <!-- Conecta los estilos de la página. -->
-
-    <link rel="stylesheet" href="css/style.css">
+  <!-- Permite mostrar correctamente tildes y otros caracteres. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S-Music - Descubre música nueva</title>
+  <!-- Carga los iconos Material Symbols. -->
+  <link rel="stylesheet" href="https://googleapis.com">
+  <!-- Conecta los estilos de la página. -->
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
-
 <body>
-    
-    <!-- Cabecera responsive con el logo y la navegación. -->
+  <!-- Cabecera responsive con el logo y la navegación. -->
+  <header class="site-header">
+    <!-- El logo lleva al inicio de la página. -->
+    <a class="logo" href="#hero">
+      <span class="material-symbols-outlined" aria-hidden="true">headphones</span> S-Music
+    </a>
+    <!-- Este botón abre y cierra la navegación en móvil. -->
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Abrir menú">
+      <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+    </button>
+    <!-- Enlaces para ir directamente a cada sección. -->
+    <nav class="main-nav" id="main-navigation" aria-label="Navegación principal">
+      <a href="#hero"><span class="material-symbols-outlined" aria-hidden="true">home</span>Inicio</a>
+      <a href="#discover"><span class="material-symbols-outlined" aria-hidden="true">explore</span>Descubre</a>
+      <a href="#how-to"><span class="material-symbols-outlined" aria-hidden="true">queue_music</span>Cómo</a>
+      <a href="#artists"><span class="material-symbols-outlined" aria-hidden="true">groups</span>Artistas</a>
+    </nav>
+  </header>
 
-    <header class="site-header">
-
-        
-        <!-- El logo lleva al inicio de la página. -->
-
-        <a class="logo" href="#hero">
-            <span class="material-symbols-outlined" aria-hidden="true">headphones</span>
-            S-Music
+  <!-- Contenido principal de S-Music. -->
+  <main>
+    <!-- Portada principal de la página. -->
+    <section id="hero" class="screen hero">
+      <!-- Agrupa el título, la descripción y el botón principal. -->
+      <article class="hero-content">
+        <h1>No te dejes llevar solo por el algoritmo</h1>
+        <p>Tu música favorita puede estar fuera de tus recomendaciones. Sal de la playlist de siempre y descubre sonidos que no sabías que te molaban.</p>
+        <!-- Lleva a la sección para descubrir música. -->
+        <a class="button" href="#discover">
+          <span class="material-symbols-outlined" aria-hidden="true">play_circle</span> Dale al play
         </a>
-        
-        <!-- Este botón abre y cierra la navegación en móvil. -->
+      </article>
+    </section>
 
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Abrir menú">
-            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
-        </button>
-        <!-- Enlaces para ir directamente a cada sección. -->
+    <!-- Presenta tres formas de descubrir música. -->
+    <section id="discover" class="screen discover">
+      <h2>Escucha más allá de lo de siempre</h2>
+      <!-- Agrupa las tarjetas de ideas musicales con Flexbox. -->
+      <div class="cards">
+        <!-- Cada tarjeta contiene un icono, un título y una idea. -->
+        <article class="card">
+          <span class="material-symbols-outlined card-icon" aria-hidden="true">library_music</span>
+          <h3>Géneros nuevos</h3>
+          <p>Prueba un estilo que nunca escuchas. Del flamenco-pop al indie, siempre hay algo que engancha.</p>
+        </article>
+        <article class="card">
+          <span class="material-symbols-outlined card-icon" aria-hidden="true">festival</span>
+          <h3>Música en directo</h3>
+          <p>Los conciertos pequeños de tu ciudad son la mejor forma de descubrir artistas antes de que sean famosos.</p>
+        </article>
+        <article class="card">
+          <span class="material-symbols-outlined card-icon" aria-hidden="true">album</span>
+          <h3>Discos enteros</h3>
+          <p>Escucha un álbum de principio a fin, sin saltar canciones. Las joyas suelen estar escondidas.</p>
+        </article>
+      </div>
+    </section>
 
-        <nav class="main-nav" id="main-navigation" aria-label="Navegación principal">
-            <a href="#hero"><span class="material-symbols-outlined" aria-hidden="true">home</span>Inicio</a>
-            <a href="#discover"><span class="material-symbols-outlined" aria-hidden="true">explore</span>Descubre</a>
-            <a href="#how-to"><span class="material-symbols-outlined" aria-hidden="true">queue_music</span>Cómo</a>
-            <a href="#artists"><span class="material-symbols-outlined" aria-hidden="true">groups</span>Artistas</a>
-        </nav>
-    </header>
+    <!-- Explica unos pasos sencillos para descubrir música. -->
+    <section id="how-to" class="screen how-to">
+      <h2>Cómo descubrir música</h2>
+      <!-- Organiza los pasos y los consejos en Flexbox. -->
+      <div class="how-to-layout">
+        <!-- Lista ordenada de pasos que se siguen en secuencia. -->
+        <ol class="steps">
+          <!-- Cada elemento representa un paso. -->
+          <li class="step">
+            <span class="material-symbols-outlined card-icon" aria-hidden="true">queue_music</span>
+            <h3>1. Sal de tu playlist</h3>
+            <p>Apaga el modo aleatorio y busca algo que no te hayan recomendado.</p>
+          </li>
+          <li class="step">
+            <span class="material-symbols-outlined card-icon" aria-hidden="true">headphones</span>
+            <h3>2. Dale una oportunidad</h3>
+            <p>Escucha al menos tres canciones antes de decidir si te gusta.</p>
+          </li>
+          <li class="step">
+            <span class="material-symbols-outlined card-icon" aria-hidden="true">share</span>
+            <h3>3. Compártelo</h3>
+            <p>Pásale tu hallazgo a un amigo. La música mola más si se comparte.</p>
+          </li>
+        </ol>
+        <!-- Consejos complementarios en forma de tabla. -->
+        <aside class="tips">
+          <h3>Formas de descubrir música</h3>
+          <!-- Tabla con métodos para descubrir música. -->
+          <table>
+            <!-- Encabezados de las columnas. -->
+            <thead>
+              <tr>
+                <th>Método</th>
+                <th>Qué hacer</th>
+              </tr>
+            </thead>
+            <!-- Filas con los datos de cada método. -->
+            <tbody>
+              <tr>
+                <td>Nuevos géneros</td>
+                <td>Escuchar estilos diferentes.</td>
+              </tr>
+              <tr>
+                <td>Conciertos</td>
+                <td>Descubrir artistas en directo.</td>
+              </tr>
+              <tr>
+                <td>Álbumes</td>
+                <td>Escuchar discos completos.</td>
+              </tr>
+            </tbody>
+          </table>
+        </aside>
+      </div>
+    </section>
 
-    
-    <!-- Contenido principal de S-Music. -->
-
-    <main>
-
-        
-        <!-- Portada principal de la página. -->
-
-        <section id="hero" class="screen hero">
-            
-            <!-- Agrupa el título, la descripción y el botón principal. -->
-
-            <article class="hero-content">
-                <h1>No te dejes llevar solo por el algoritmo</h1>
-                <p>Tu música favorita puede estar fuera de tus recomendaciones. Sal de la playlist de siempre y descubre
-                    sonidos que no sabías que te molaban.</p>
-
-                
-                <!-- Lleva a la sección para descubrir música. -->
-
-                <a class="button" href="#discover">
-                    <span class="material-symbols-outlined" aria-hidden="true">play_circle</span>
-                    Dale al play
-                </a>
-            </article>
-        </section>
-
-        
-        <!-- Presenta tres formas de descubrir música. -->
-
-        <section id="discover" class="screen discover">
-            <h2>Escucha más allá de lo de siempre</h2>
-
-            
-            <!-- Agrupa las tarjetas de ideas musicales con Flexbox. -->
-
-            <div class="cards">
-
-                
-                <!-- Cada tarjeta contiene un icono, un título y una idea. -->
-
-                <article class="card">
-                    <span class="material-symbols-outlined card-icon" aria-hidden="true">library_music</span>
-                    <h3>Géneros nuevos</h3>
-                    <p>Prueba un estilo que nunca escuchas. Del flamenco-pop al indie, siempre hay algo que engancha.
-                    </p>
-                </article>
-
-                <article class="card">
-                    <span class="material-symbols-outlined card-icon" aria-hidden="true">festival</span>
-                    <h3>Música en directo</h3>
-                    <p>Los conciertos pequeños de tu ciudad son la mejor forma de descubrir artistas antes de que sean
-                        famosos.</p>
-                </article>
-
-                <article class="card">
-                    <span class="material-symbols-outlined card-icon" aria-hidden="true">album</span>
-                    <h3>Discos enteros</h3>
-                    <p>Escucha un álbum de principio a fin, sin saltar canciones. Las joyas suelen estar escondidas.</p>
-                </article>
-            </div>
-        </section>
-
-        
-        <!-- Explica unos pasos sencillos para descubrir música. -->
-
-        <section id="how-to" class="screen how-to">
-            <h2>Cómo descubrir música</h2>
-
-            
-            <!-- Organiza los pasos y los consejos en Flexbox. -->
-
-            <div class="how-to-layout">
-
-                
-                
-                <!-- Lista ordenada de pasos que se siguen en secuencia. -->
-
-                <ol class="steps">
-                    <!-- Cada elemento representa un paso. -->
-
-                    <li class="step">
-                        <span class="material-symbols-outlined card-icon" aria-hidden="true">queue_music</span>
-                        <h3>1. Sal de tu playlist</h3>
-                        <p>Apaga el modo aleatorio y busca algo que no te hayan recomendado.</p>
-                    </li>
-
-                    <li class="step">
-                        <span class="material-symbols-outlined card-icon" aria-hidden="true">headphones</span>
-                        <h3>2. Dale una oportunidad</h3>
-                        <p>Escucha al menos tres canciones antes de decidir si te gusta.</p>
-                    </li>
-
-                    <li class="step">
-                        <span class="material-symbols-outlined card-icon" aria-hidden="true">share</span>
-                        <h3>3. Compártelo</h3>
-                        <p>Pásale tu hallazgo a un amigo. La música mola más si se comparte.</p>
-                    </li>
-                </ol>
-
-                
-                <!-- Consejos complementarios en forma de tabla. -->
-
-                <aside class="tips">
-                    <h3>Formas de descubrir música</h3>
-
-                    
-                    <!-- Tabla con métodos para descubrir música. -->
-
-                    <table>
-                        
-                        <!-- Encabezados de las columnas. -->
-
-                        <thead>
-                            <tr>
-                                <th>Método</th>
-                                <th>Qué hacer</th>
-                            </tr>
-                        </thead>
-                        
-                        <!-- Filas con los datos de cada método. -->
-
-                        <tbody>
-                            <tr>
-                                <td>Nuevos géneros</td>
-                                <td>Escuchar estilos diferentes.</td>
-                            </tr>
-                            <tr>
-                                <td>Conciertos</td>
-                                <td>Descubrir artistas en directo.</td>
-                            </tr>
-                            <tr>
-                                <td>Álbumes</td>
-                                <td>Escuchar discos completos.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </aside>
-            </div>
-        </section>
-        <!-- Galería dinámica y formulario CRUD de artistas. -->
-
-        <section id="artists" class="gallery-section">
-            <h2>Artistas que merece la pena escuchar</h2>
-            <p class="gallery-intro">Añade, edita y organiza artistas para crear tu lista de descubrimientos.</p>
-            <!-- Permite añadir artistas y guardar cambios al editarlos. -->
-
-            <form class="artist-form" id="artist-form">
-                <h3 id="artist-form-title">Añadir artista</h3>
-                <!-- Guarda el ID del artista que se está editando. -->
-
-                <input id="artist-id" name="id" type="hidden">
-                <div class="form-fields">
-                    <div class="form-field"><label for="artist-name">Nombre del artista</label><input id="artist-name" name="name" type="text" maxlength="100" required></div>
-                    <div class="form-field"><label for="artist-genre">Género musical</label><input id="artist-genre" name="genre" type="text" maxlength="80" required></div>
-                    <div class="form-field form-field-wide"><label for="artist-description">Descripción</label><textarea id="artist-description" name="description" rows="3" maxlength="300" required></textarea></div>
-                    <div class="form-field"><label for="artist-image">Ruta o URL de la imagen</label><input id="artist-image" name="image" type="text" placeholder="img/nombre-artista.jpg" required></div>
-                    <div class="form-field"><label for="artist-image-alt">Texto alternativo de la imagen</label><input id="artist-image-alt" name="imageAlt" type="text" maxlength="150" required></div>
-                </div>
-                <div class="form-actions">
-                    <button class="crud-button crud-button-primary" id="artist-submit" type="submit">Añadir artista</button>
-                    <button class="crud-button crud-button-secondary" id="artist-cancel" type="button" hidden>Cancelar edición</button>
-                </div>
-                <p class="form-status" id="artist-status" role="status" aria-live="polite"></p>
-            </form>
-            <!-- JavaScript dibuja aquí las tarjetas de artistas. -->
-
-            <div class="gallery" id="artist-gallery" aria-live="polite"></div>
-        </section>
-    </main>
-    
-    <!-- Pie responsive con contacto, enlaces y copyright. -->
-
-    <footer class="site-footer">
-
-        
-        <!-- Datos de contacto de S-Music. -->
-
-        <div class="footer-contact">
-            <h2>Contacto</h2>
-            <address>
-                <p><span class="material-symbols-outlined" aria-hidden="true">mail</span>S-music@gmail.com</p>
-                <p><span class="material-symbols-outlined" aria-hidden="true">campaign</span>Cuéntanos qué estás
-                    escuchando
-                </p>
-            </address>
-
+    <!-- Galería dinámica y formulario CRUD de artistas. -->
+    <section id="artists" class="gallery-section">
+      <h2>Artistas que merece la pena escuchar</h2>
+      <p class="gallery-intro">Añade, edita y organiza artistas para crear tu lista de descubrimientos.</p>
+      <!-- Permite añadir artistas y guardar cambios al editarlos. -->
+      <form class="artist-form" id="artist-form">
+        <h3 id="artist-form-title">Añadir artista</h3>
+        <!-- Guarda el ID del artista que se está editando. -->
+        <input id="artist-id" name="id" type="hidden">
+        <div class="form-fields">
+          <div class="form-field">
+            <label for="artist-name">Nombre del artista</label>
+            <input id="artist-name" name="name" type="text" maxlength="100" required>
+          </div>
+          <div class="form-field">
+            <label for="artist-genre">Género musical</label>
+            <input id="artist-genre" name="genre" type="text" maxlength="80" required>
+          </div>
+          <div class="form-field form-field-wide">
+            <label for="artist-description">Descripción</label>
+            <textarea id="artist-description" name="description" rows="3" maxlength="300" required></textarea>
+          </div>
+          <div class="form-field">
+            <label for="artist-image">Ruta o URL de la imagen</label>
+            <input id="artist-image" name="image" type="text" placeholder="img/nombre-artista.jpg" required>
+          </div>
+          <div class="form-field">
+            <label for="artist-image-alt">Texto alternativo de la imagen</label>
+            <input id="artist-image-alt" name="imageAlt" type="text" maxlength="150" required>
+          </div>
         </div>
+        <div class="form-actions">
+          <button class="crud-button crud-button-primary" id="artist-submit" type="submit">Añadir artista</button>
+          <button class="crud-button crud-button-secondary" id="artist-cancel" type="button" hidden>Cancelar edición</button>
+        </div>
+        <p class="form-status" id="artist-status" role="status" aria-live="polite"></p>
+      </form>
+      <!-- JavaScript dibuja aquí las tarjetas de artistas. -->
+      <div class="gallery" id="artist-gallery" aria-live="polite"></div>
+    </section>
 
-        
-        <!-- Enlaces del pie para volver a las secciones. -->
+    <!-- ID renombrado de "boxes" a "color-boxes" -->
+    <div id="color-boxes">
+      <div class="box" id="red-box">
+        <span>Rojo</span>
+      </div>
+      <div class="box" id="blue-box">
+        <span>Azul</span>
+      </div>
+      <div class="box" id="green-box">
+        <span>Verde</span>
+      </div>
+    </div>
 
-        <nav aria-label="Enlaces del pie">
-            <h2>Enlaces</h2>
-            <a href="#discover">Descubre</a>
-            <a href="#how-to">Cómo</a>
-            <a href="#artists">Artistas</a>
-        </nav>
+    <section id="exercise-01">
+      <div class="container-exercise-01">
+        <h1>Ejercicio 1</h1>
+        <div id="boxes">
+          <div id="left-box"></div>
+          <div id="right-box"></div>
+        </div>
+        <p>Haz clic en las cajas y cambiarán de forma y color</p>
+        <button id="reset-button">Reset</button>
+      </div>
+    </section>
 
-        
-        <!-- Aviso de copyright. -->
+    <section id="exercise-02">
+      <div class="container-exercise-02">
+        <h2>Ejercicio 2</h2>
+        <h3>Pulse los botones para duplicar y conocer en consola el libro y autor de dichas cards</h3>
+        <div id="container-cards-exercise-02"></div>
+      </div>
+    </section>
+  </main>
 
-        <p class="copyright">© 2026 S-Music. ;)</p>
-    </footer>
-    <!-- Controla el menú hamburguesa y las acciones CRUD. -->
+  <!-- Pie responsive con contacto, enlaces y copyright. -->
+  <footer class="site-footer">
+    <!-- Datos de contacto de S-Music. -->
+    <div class="footer-contact">
+      <h2>Contacto</h2>
+      <address>
+        <p><span class="material-symbols-outlined" aria-hidden="true">mail</span>S-music@gmail.com</p>
+        <p><span class="material-symbols-outlined" aria-hidden="true">campaign</span>Cuéntanos qué estás escuchando</p>
+      </address>
+    </div>
+    <!-- Enlaces del pie para volver a las secciones. -->
+    <nav aria-label="Enlaces del pie">
+      <h2>Enlaces</h2>
+      <a href="#discover">Descubre</a>
+      <a href="#how-to">Cómo</a>
+      <a href="#artists">Artistas</a>
+    </nav>
+    <!-- Aviso de copyright. -->
+    <p class="copyright">© 2026 S-Music. ;)</p>
+  </footer>
 
-    <script src="js/navigation-menu.js" defer></script>
-    <script src="js/artist-crud.js" defer></script>
-</body>
-
-</html>

@@ -218,3 +218,188 @@ loadArtists()
     .catch(() => {
         artistGallery.append(createTextElement("p", "empty-gallery", "No se pudo cargar la galería. Abre el proyecto con Live Server y vuelve a intentarlo."));
     });
+
+//eje 1 Examen nuevo
+
+// --- CAJA ROJA ---
+let redBoxActualColor = "grey";
+
+function listenOnRedButton() {
+    const RED_BOX = document.getElementById("red-box");
+    RED_BOX.addEventListener("click", changeRedColor);
+}
+
+function changeRedColor() {
+    const RED_BOX = document.getElementById("red-box");
+    if (redBoxActualColor == "grey") {
+        RED_BOX.style.backgroundColor = "red";
+        redBoxActualColor = "red";
+        console.log("cambio el color a rojo");
+        return;
+    }
+
+    RED_BOX.style.backgroundColor = "grey";
+    redBoxActualColor = "grey";
+    console.log("cambio el color a gris");
+}
+listenOnRedButton();
+
+
+// --- CAJA AZUL ---
+let blueBoxActualColor = "grey";
+
+function listenOnBlueButton() {
+    const BLUE_BOX = document.getElementById("blue-box");
+    BLUE_BOX.addEventListener("click", changeBlueColor);
+}
+
+function changeBlueColor() {
+    const BLUE_BOX = document.getElementById("blue-box");
+    if (blueBoxActualColor == "grey") {
+        BLUE_BOX.style.backgroundColor = "blue";
+        blueBoxActualColor = "blue";
+        console.log("cambio el color a azul");
+        return;
+    }
+
+    BLUE_BOX.style.backgroundColor = "grey";
+    blueBoxActualColor = "grey";
+    console.log("cambio el color a gris");
+}
+listenOnBlueButton();
+
+
+// --- CAJA VERDE ---
+let greenBoxActualColor = "grey";
+
+function listenOnGreenButton() {
+    const GREEN_BOX = document.getElementById("green-box");
+    GREEN_BOX.addEventListener("click", changeGreenColor);
+}
+
+function changeGreenColor() {
+    const GREEN_BOX = document.getElementById("green-box");
+    if (greenBoxActualColor == "grey") {
+        GREEN_BOX.style.backgroundColor = "green";
+        greenBoxActualColor = "green";
+        console.log("cambio el color a verde");
+        return;
+    }
+
+    GREEN_BOX.style.backgroundColor = "grey";
+    greenBoxActualColor = "grey";
+    console.log("cambio el color a gris");
+}
+listenOnGreenButton();
+
+//ej2
+let books = [
+    {
+        book: "Don Quijote de La Mancha",
+        author:"Miguel de Cervantes"
+    },
+      {
+        book: "Don Quijote de La Mancha",
+        author:"Miguel de Cervantes"
+    },
+      {
+        book: "Don Quijote de La Mancha",
+        author:"Miguel de Cervantes"
+    },
+];
+
+for (let i = 0; i < books.length; i++) {
+    console.log(books[i].book);
+    console.log(books[i].author);
+}
+for (let i = 0; i< books.length; i++){
+    console.log(books[i].book);
+}
+
+let allBooks = "";
+for(let i=0; i<books.length; i++){
+allBooks +=`<p>${books[i].book}<\p>`;
+
+}
+containerExerciseTow.innerHTML = allBooks;
+function duplicateClickedBookCard(id) {
+    books.push(books[id]);
+    showBooksCards();
+}
+function showInfoConsole(id){
+    console.log(books[id].book);
+}
+function showInfoConsole(id){
+    console.log(`El libro "${books[id].book}" está escrito por ${books[id].author}.`);
+}
+
+function listenOnResetButton() {
+    const resetButton = document.getElementById("reset-button");
+    resetButton.addEventListener("click", resetBoxes);
+}
+
+function resetBoxes() {
+    const greyBoxes = document.querySelectorAll("#left-box, #right-box");
+
+    for (let i = 0; i < greyBoxes.length; i++) {
+        greyBoxes[i].style.borderRadius = "0";
+        greyBoxes[i].style.backgroundColor = "grey";
+    }
+}
+
+const leftBox = document.getElementById("left-box");
+const rightBox = document.getElementById("right-box");
+
+function listenOnBoxes() {
+    leftBox.addEventListener("click", changeColorAndFormLeftBox);
+    rightBox.addEventListener("click", changeColorAndFormRightBox);
+}
+
+function changeColorAndFormLeftBox() {
+    leftBox.style.borderRadius = "50%";
+    leftBox.style.backgroundColor = "blue";
+}
+
+function changeColorAndFormRightBox() {
+    rightBox.style.borderRadius = "50%";
+    rightBox.style.backgroundColor = "red";
+}
+
+listenOnBoxes();
+listenOnResetButton();
+
+
+let books = [
+    { book: "Don Quijote de La Mancha", author: "Miguel de Cervantes" },
+    { book: "Han cantado bingo", author: "Lana Corujo" },
+    { book: "El Aliento de los Dioses", author: "Brandon Sanderson" }
+];
+
+function showBooksCards() {
+    const containerExerciseTwo = document.getElementById("container-cards-exercise-02");
+    let allBooks = "";
+
+    for (let i = 0; i < books.length; i++) {
+        allBooks += `
+            <div id="cards-exercise-02">
+                <p>${books[i].book}</p>
+                <p>(${books[i].author})</p>
+                <button onclick="duplicateClickedBookCard(${i})">Duplicar</button>
+                <button onclick="showInfoBooksConsole(${i})">Información en Consola</button>
+            </div>
+        `;
+    }
+
+    containerExerciseTwo.innerHTML = allBooks;
+}
+
+function showInfoBooksConsole(id) {
+    console.log(`El libro "${books[id].book}" está escrito por ${books[id].author}.`);
+}
+
+function duplicateClickedBookCard(id) {
+    books.push(books[id]);
+    showBooksCards();
+}
+
+showBooksCards();

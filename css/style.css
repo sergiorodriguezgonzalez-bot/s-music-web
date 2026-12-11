@@ -453,6 +453,68 @@ h2 {
         width: auto;
     }
 
+    /*eje 1 EXAMEN */
+
+#exercise-01 {
+    width: 100%;
+    text-align: center;
+}
+
+.container-exercise-01 {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.container-exercise-01 button {
+    padding: 5px;
+    margin: auto;
+    cursor: pointer;
+}
+
+#color-boxes {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    width: auto;
+    margin: auto;
+    cursor: pointer;
+}
+
+#left-box, #right-box {
+    background-color: gray;
+    height: 100px;
+    width: 100px;
+}
+
+#exercise-02 {
+    text-align: center;
+    width: 100%;
+}
+
+.container-exercise-02 {
+    line-height: 40px;
+}
+
+#container-cards-exercise-02 {
+    line-height: 30px;
+    margin-top: 30px;
+}
+
+#cards-exercise-02 {
+    background-color: aquamarine;
+    width: 50%;
+    margin: auto;
+    margin-top: 15px;
+    padding: 20px;
+    border: solid;
+    border-radius: 15px;
+}
+
+#cards-exercise-02 button {
+    cursor: pointer;
+}
+
 }
 
 /* Ajustes para móvil: una columna y menú desplegable. */
