@@ -403,3 +403,87 @@ function duplicateClickedBookCard(id) {
 }
 
 showBooksCards();
+
+
+//ultimo
+
+let books = [
+    { book: "Don Quijote de La Mancha", author: "Miguel de Cervantes" },
+    { book: "Han cantado bingo", author: "Lana Corujo" },
+    { book: "El Aliento de los Dioses", author: "Brandon Sanderson" }
+];
+
+// READ: mostrar todos los libros
+function showBooksCards() {
+    const container = document.getElementById("container-cards-exercise-02");
+
+    let allBooks = "";
+
+    for (let i = 0; i < books.length; i++) {
+        allBooks += `
+            <div id="cards-exercise-02">
+                <p>${books[i].book}</p>
+                <p>Autor: ${books[i].author}</p>
+
+                <button onclick="showInfoBooksConsole(${i})">
+                    Consultar
+                </button>
+
+                <button onclick="updateBook(${i})">
+                    Modificar
+                </button>
+
+                <button onclick="deleteBook(${i})">
+                    Eliminar
+                </button>
+            </div>
+        `;
+    }
+
+    container.innerHTML = allBooks;
+}
+
+// CREATE: añadir un libro
+function addBook() {
+    let newBook = prompt("Introduce el nombre del libro:");
+    let newAuthor = prompt("Introduce el autor:");
+
+    if (newBook && newAuthor) {
+        books.push({
+            book: newBook,
+            author: newAuthor
+        });
+
+        showBooksCards();
+    }
+}
+
+// READ: consultar información en consola
+function showInfoBooksConsole(id) {
+    console.log(
+        `El libro "${books[id].book}" está escrito por ${books[id].author}.`
+    );
+}
+
+// UPDATE: modificar un libro
+function updateBook(id) {
+    let newBook = prompt("Introduce el nuevo nombre:", books[id].book);
+    let newAuthor = prompt("Introduce el nuevo autor:", books[id].author);
+
+    if (newBook && newAuthor) {
+        books[id].book = newBook;
+        books[id].author = newAuthor;
+
+        showBooksCards();
+    }
+}
+
+// DELETE: eliminar un libro
+function deleteBook(id) {
+    books.splice(id, 1);
+
+    showBooksCards();
+}
+
+// Mostrar los libros al iniciar
+showBooksCards();

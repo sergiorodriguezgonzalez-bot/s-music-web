@@ -515,7 +515,47 @@ h2 {
     cursor: pointer;
 }
 
+
+/**/ej crud
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
+
+#exercise-02 {
+    text-align: center;
+    width: 100%;
+}
+
+.container-exercise-02 {
+    padding: 30px;
+    line-height: 40px;
+}
+
+#container-cards-exercise-02 {
+    margin-top: 30px;
+}
+
+#cards-exercise-02 {
+    background-color: aquamarine;
+    width: 50%;
+    margin: 15px auto;
+    padding: 20px;
+    border: solid;
+    border-radius: 15px;
+}
+
+button {
+    padding: 5px 10px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+
+}
+
 
 /* Ajustes para móvil: una columna y menú desplegable. */
 
